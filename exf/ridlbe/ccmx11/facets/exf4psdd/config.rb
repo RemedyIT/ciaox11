@@ -75,6 +75,7 @@ module IDL
               # make sure the -GExF is passed on
               lemgen_opts = gen_psdd4ccm_lemgen_without_exf(options, idl_ext)
               lemgen_opts.gen_exf_support = true if options.gen_exf_support
+              lemgen_opts
             end
 
             alias_method_chain :gen_psdd4ccm_lemgen, :exf
