@@ -289,8 +289,8 @@ module IDL
           IDL::Cxx11.check_ami_export_params(options)
           # schedule xxxAmiC.* generation
           IDL::Cxx11.generate_ami_support(options)
-          # schedule AmiC export header generation
-          IDL::Cxx11.gen_amic_export(options)
+          # schedule AmiC export header generation (only when export headers are requested)
+          IDL::Cxx11.gen_amic_export(options) if options[:gen_export_sta]
         end
 
         options[:gen_lem] = false
