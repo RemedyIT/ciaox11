@@ -19,6 +19,12 @@ module IDL
         ports.any? { |p| p.is_ami4ccm_port? }
       end
 
+      # incl. inherited receptacles; needed for the servant which
+      # implements the full (inherited) context
+      def all_incl_ami4ccm_receptacle?
+        all_ports.any? { |p| p.is_ami4ccm_port? }
+      end
+
       def interfaces_with_multiple_ami4ccm_ports
         mp_ports = all_ports.select do |p|
           p.is_ami4ccm_port?
