@@ -126,7 +126,7 @@ module IDL
       #
       # generate ALL files for a PSDD4CCM connector (incl. state/event LEM)
       def self.gen_psdd4ccm_conn_complete(options, idl_ext)
-        options[:gen_ddsconn_complete] = false
+        options[:gen_psddconn_complete] = false
 
         options[:no_servant_code] = true
 
@@ -152,7 +152,7 @@ module IDL
       #
       # generate only files specific for a PSDD4CCM connector
       def self.gen_psdd4ccm_conn_only(options, idl_ext)
-        options[:gen_ddsconn_only] = false
+        options[:gen_psddconn_only] = false
 
         options[:no_servant_code] = true
         options[:no_cdr_streaming] = true
