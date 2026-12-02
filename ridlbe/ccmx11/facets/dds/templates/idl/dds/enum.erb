@@ -10,7 +10,7 @@ enum <%= unescaped_name %> {
 % e.annotations.each do |_a|
   <%= _a.idl_stringified %>
 % end
-  <%= e.name %><% unless e.equal?(enumerators.last)%>,<% end %>
+  <%= e.unescaped_name %><% unless e.equal?(enumerators.last)%>,<% end %>
 %end
 };
 

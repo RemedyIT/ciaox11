@@ -66,6 +66,16 @@ module IDL
         false
       end
 
+      # Returns the annotations of the node extended with @appendable when the
+      # node doesn't have an explicit extensibility kind
+      def annotations_with_default_extensibility
+        ann = node.annotations.dup
+        unless %i[final appendable mutable extensibility].any? { |a| ann[a].first }
+          ann << IDL::AST::Annotation.new('appendable', {})
+        end
+        ann
+      end
+
       def typesupport_export_include?
         params[:typesupport_export_include]
       end
