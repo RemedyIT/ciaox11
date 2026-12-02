@@ -13,7 +13,7 @@ readonly attribute <%= attribute.idltype_unescaped_name %> <%= attribute.unescap
 % _s = 'raises ('
 %    while !_attrs.empty?
 %  _attr=_attrs.shift
-% _s += _attr.scoped_cxxname + (!_attrs.empty? ? ', ' : ');')
+% _s += _attr.scoped_unescaped_name + (!_attrs.empty? ? ', ' : ');')
 %    end
    <%= _s %>
 %  end
@@ -24,7 +24,7 @@ attribute <%= attribute.idltype_unescaped_name %> <%= attribute.unescaped_name %
 % _s = 'getraises ('
 % while !_attrs.empty?
 %  _attr=_attrs.shift
-%  _s += _attr.scoped_cxxname + (!_attrs.empty? ? ', ' : ')') +  ((_attrs.empty? && !attribute.has_set_raises?) ? ';' : '')
+%  _s += _attr.scoped_unescaped_name + (!_attrs.empty? ? ', ' : ')') +  ((_attrs.empty? && !attribute.has_set_raises?) ? ';' : '')
 %    end
    <%= _s %>
 %  end
@@ -33,7 +33,7 @@ attribute <%= attribute.idltype_unescaped_name %> <%= attribute.unescaped_name %
 % _s = 'setraises ('
 % while !_attrs.empty?
 %  _attr=_attrs.shift
-% _s += _attr.scoped_cxxname + ( !_attrs.empty? ? ', ' : ');')
+% _s += _attr.scoped_unescaped_name + ( !_attrs.empty? ? ', ' : ');')
 %    end
    <%= _s %>
 %  end
