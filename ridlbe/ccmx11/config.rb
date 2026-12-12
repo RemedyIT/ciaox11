@@ -327,6 +327,9 @@ module IDL
       # keep core option values (like include paths, macros and such)
       impl_opts.copy!(options, IDL::CORE_OPTIONS)
       impl_opts.copy!(options, :gen_ostream_operators)
+      # keep the stub postfix so the LEM stubs match the includes generated
+      # in the servant and executor code
+      impl_opts.copy!(options, :stub_pfx)
       # set new input file to LEM IDL file created in preceding pass
       impl_opts[:idlfile] = IDL::CCMX11.lem_output_file(options[:idlfile], options, idl_ext)
 
