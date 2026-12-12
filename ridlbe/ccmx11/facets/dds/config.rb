@@ -186,7 +186,7 @@ module IDL
         if export_file
           so = GenFile.new(File.join(options.outputdir, export_file))
           IDL.push_production(
-              :exec_export_header,
+              :typesupport_export_header,
               ::IDL::Cxx11::ExportHeaderWriter.new(options.typesupport_export_macro, export_file, so, options))
         end
       end
