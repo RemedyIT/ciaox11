@@ -124,7 +124,7 @@ module IDL
         def is_valid_keytype?(idltype)
           idl_type = idltype.resolved_type
           case idl_type
-          when IDL::Type::Sequence
+          when IDL::Type::Sequence,
               IDL::Type::Array
             false
           else
