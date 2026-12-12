@@ -19,12 +19,7 @@ module IDL
       optional_template :life_cycle_traits
 
       def annotations
-        ann = node.annotations.dup
-        # Add appendable when it is not final available
-        unless ann[:'final'].first
-          ann << IDL::AST::Annotation.new('appendable', {})
-        end
-        ann
+        annotations_with_default_extensibility
       end
     end # StructVisitor
   end # CCMX11
